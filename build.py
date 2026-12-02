@@ -128,13 +128,17 @@ def build_gallery_data(galleries):
     print(f"  gallery-data.js  ({len(legacy)} galleries)")
 
 
+def versioned_asset(asset):
+    content = Path(asset).read_bytes().replace(b"\r\n", b"\n")
+    version = hashlib.sha256(content).hexdigest()[:12]
+    return f"{asset}?v={version}"
+
+
 def version_homepage_assets():
     page = Path("index.html")
     html = page.read_text(encoding="utf-8")
     for asset in HOMEPAGE_ASSETS:
-        content = Path(asset).read_bytes().replace(b"\r\n", b"\n")
-        version = hashlib.sha256(content).hexdigest()[:12]
-        html = re.sub(rf'{re.escape(asset)}(?:\?v=[0-9a-f]+)?(?=")', f"{asset}?v={version}", html)
+        html = re.sub(rf'{re.escape(asset)}(?:\?v=[0-9a-f]+)?(?=")', versioned_asset(asset), html)
     page.write_text(html, encoding="utf-8")
 
 
@@ -143,7 +147,12 @@ if __name__ == "__main__":
     print("Building site...")
     site = json.loads((Path(CONTENT_DIR) / "site.json").read_text(encoding="utf-8"))
     galleries = load_galleries()
-    build_detail_pages(site, galleries)
+    build_detail_pages(
+        site,
+        galleries,
+        stylesheet=versioned_asset("css/style.css"),
+        gallery_script=versioned_asset("js/gallery-playback.js"),
+    )
     build_site_data(site)
     build_blog_data()
     build_gallery_data(galleries)

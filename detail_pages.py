@@ -46,18 +46,42 @@ def render_asset(asset):
     alt = escape(asset["alt"])
     if asset["type"] == "video":
         poster = f' poster="../{escape(asset["poster"])}"' if asset.get("poster") else ""
-        media = f'<video controls playsinline preload="none" src="{src}" aria-label="{alt}"{poster}></video>'
+        media = (
+            '<div class="gallery-frame gallery-frame-video">'
+            f'<video controls playsinline preload="none" src="{src}" aria-label="{alt}"{poster}></video>'
+            "</div>"
+        )
     else:
         media = (
-            f'<a href="{src}" target="_blank" rel="noopener">'
+            f'<a class="gallery-frame" href="{src}" target="_blank" rel="noopener">'
             f'<img src="{src}" alt="{alt}" loading="lazy" decoding="async"></a>'
         )
     caption = escape(asset["caption"])
     caption_html = f"<figcaption>{caption}</figcaption>" if caption else ""
-    return f"        <figure>{media}{caption_html}</figure>"
+    return f"          <figure>{media}{caption_html}</figure>"
 
 
-def render_detail(title, name, section, date, subtitle, description, links, assets):
+def render_gallery(images, videos):
+    groups = []
+    mixed = bool(images and videos)
+    for assets, label, layout in ((images, "Images", "gallery-grid"), (videos, "Videos", "gallery-videos")):
+        if not assets:
+            continue
+        heading = f"        <h3>{label}</h3>\n" if mixed else ""
+        items = "\n".join(render_asset(asset) for asset in assets)
+        groups.append(f"""      <div class="gallery-group">
+{heading}        <div class="{layout}">
+{items}
+        </div>
+      </div>""")
+    content = "\n".join(groups)
+    return f"""    <section class="detail-gallery" id="gallery">
+      <h2>Gallery</h2>
+{content}
+    </section>"""
+
+
+def render_detail(title, name, section, date, subtitle, description, links, assets, *, stylesheet, gallery_script):
     heading = escape(title)
     page_title = f"{heading} — {escape(name)}"
     metadata = escape(subtitle or description)
@@ -72,15 +96,12 @@ def render_detail(title, name, section, date, subtitle, description, links, asse
     if links:
         buttons = "\n".join("      " + render_link(label, href) for label, href in links)
         blocks.append(f'    <div class="detail-links">\n{buttons}\n    </div>')
-    if assets:
-        gallery = "\n".join(render_asset(asset) for asset in assets)
-        blocks.append(f"""    <section class="detail-gallery" id="gallery">
-      <h2>Gallery</h2>
-      <div class="gallery-grid">
-{gallery}
-      </div>
-    </section>""")
+    images = [asset for asset in assets if asset["type"] == "image"]
+    videos = [asset for asset in assets if asset["type"] == "video"]
+    if images or videos:
+        blocks.append(render_gallery(images, videos))
     body = "\n".join(blocks)
+    script = f'  <script src="../{escape(gallery_script)}"></script>\n' if videos else ""
 
     return f"""<!DOCTYPE html>
 {GENERATED_MARKER}
@@ -91,7 +112,7 @@ def render_detail(title, name, section, date, subtitle, description, links, asse
   <title>{page_title}</title>
   <meta name="description" content="{metadata}">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../{escape(stylesheet)}">
 </head>
 <body>
   <main class="page detail-page">
@@ -99,12 +120,12 @@ def render_detail(title, name, section, date, subtitle, description, links, asse
     <h1>{heading}</h1>
 {body}
   </main>
-</body>
+{script}</body>
 </html>
 """
 
 
-def build_detail_pages(site, galleries):
+def build_detail_pages(site, galleries, *, stylesheet, gallery_script):
     page_count = 0
     for section in ("experience", "projects"):
         directory = Path(section)
@@ -133,7 +154,10 @@ def build_detail_pages(site, galleries):
 
             output = directory / f"{slug}.html"
             output.write_text(
-                render_detail(title, site["name"], section, entry.get("date") or "", subtitle, description, links, assets),
+                render_detail(
+                    title, site["name"], section, entry.get("date") or "", subtitle, description, links, assets,
+                    stylesheet=stylesheet, gallery_script=gallery_script,
+                ),
                 encoding="utf-8",
             )
             entry["detailUrl"] = output.as_posix()

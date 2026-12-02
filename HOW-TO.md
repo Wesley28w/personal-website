@@ -90,8 +90,8 @@ content/
    `.mp4`, `.webm`, and `.ogg`.
 3. Run `build.cmd`.
 
-The entry page displays media in alphabetical order unless you list items in an optional `media.json`
-in the gallery folder. Its keys are filenames and its values can specify `alt` text and a `caption`.
+The entry page groups images and videos and sorts each group alphabetically. An optional
+`media.json` file in the gallery folder can set the order, `alt` text, and caption for each filename.
 A file such as `demo-poster.webp` becomes the preview for `demo.mp4`. Match the folder name to the
 `"gallery"` field in `site.json`.
 
