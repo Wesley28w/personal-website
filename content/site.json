@@ -101,11 +101,6 @@
       "description": "Applied and fine-tuned YOLO models for object detection across robotics and identification use cases."
     },
     {
-      "name": "PCB Design & Embedded Systems (KiCad)",
-      "date": "2025",
-      "description": "Self-taught PCB design and embedded systems engineering. Designed custom STM32-based development boards from schematic capture through layout for robotics and CubeSat avionics."
-    },
-    {
       "name": "Local Image Generation & Finetuning (ComfyUI)",
       "date": "2024",
       "description": "Built custom node-based workflows for local image and video generation using Stable Diffusion and ComfyUI."

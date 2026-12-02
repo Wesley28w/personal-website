@@ -125,12 +125,6 @@ var SITE_DATA = {
       "detailUrl": "projects/computer-vision-programs-auv-face-id.html"
     },
     {
-      "name": "PCB Design & Embedded Systems (KiCad)",
-      "date": "2025",
-      "description": "Self-taught PCB design and embedded systems engineering. Designed custom STM32-based development boards from schematic capture through layout for robotics and CubeSat avionics.",
-      "detailUrl": "projects/pcb-design-embedded-systems-kicad.html"
-    },
-    {
       "name": "Local Image Generation & Finetuning (ComfyUI)",
       "date": "2024",
       "description": "Built custom node-based workflows for local image and video generation using Stable Diffusion and ComfyUI.",
