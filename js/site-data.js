@@ -17,67 +17,124 @@ var SITE_DATA = {
   },
   "experience": [
     {
+      "slug": "exea-labs",
       "title": "Bay Area Ambassador",
       "company": "Exea Labs",
       "date": "Aug 2026 – Present",
-      "description": "Connecting aspiring high school researchers with compute resources, publishing guidance, and STEM support across the Bay Area."
+      "description": "Connecting aspiring high school researchers with compute resources, publishing guidance, and STEM support across the Bay Area.",
+      "links": [
+        {
+          "label": "Exea Labs",
+          "href": "https://www.exealabs.org/"
+        }
+      ],
+      "detailUrl": "experience/exea-labs.html"
     },
     {
+      "slug": "lg-cubesat",
       "title": "Co-President, Software/AI Director",
       "company": "LG CubeSat",
       "date": "Jan 2026 – Present",
       "description": "Co-founded my high school's first CubeSat team. Lead the software subteam and conduct research on satellite attitude control via spiking neural networks on neuromorphic hardware. Raised $10k+ in grant funding.",
-      "gallery": "lg-cubesat"
+      "gallery": "lg-cubesat",
+      "links": [
+        {
+          "label": "LG CubeSat website",
+          "href": "https://lgcubesat.com/"
+        }
+      ],
+      "detailUrl": "experience/lg-cubesat.html"
     },
     {
+      "slug": "independent-research",
       "title": "Independent Researcher",
       "company": "Solo Author",
       "date": "Dec 2025 – Present",
-      "description": "Fully independent and sole author across multiple research efforts. Endorsed for ArXiv and accepted to the NeurIPS Workshop on Physical Understanding. Currently in journal submission with additional papers in progress on multimodal robotics, spiking neural networks, and machine learning."
+      "description": "Fully independent and sole author across multiple research efforts. Endorsed for ArXiv and accepted to the NeurIPS Workshop on Physical Understanding. Currently in journal submission with additional papers in progress on multimodal robotics, spiking neural networks, and machine learning.",
+      "links": [
+        {
+          "label": "NeurIPS workshop",
+          "href": "https://sites.google.com/view/neurips-2026-workshop-pudm/home"
+        },
+        {
+          "label": "OpenReview profile",
+          "href": "https://openreview.net/profile?id=%7EWesley_Wong1"
+        }
+      ],
+      "detailUrl": "experience/independent-research.html"
     },
     {
+      "slug": "frc-972",
       "title": "Director of Software",
       "company": "FRC Team 972: Iron Claw Robotics",
       "date": "May 2025 – May 2026",
       "description": "Led a 50-member FRC team's software division. Won three awards including at the state championship, then placed as Division Finalist at the Houston World Championship.",
-      "gallery": "frc-972"
+      "gallery": "frc-972",
+      "links": [
+        {
+          "label": "Iron Claw Robotics",
+          "href": "https://ironclaw972.org/"
+        }
+      ],
+      "detailUrl": "experience/frc-972.html"
     }
   ],
   "projects": [
     {
+      "slug": "tribot",
+      "name": "TriBot",
+      "tagline": "TriBot is a reconfigurable robot that reuses its quadrotor arms as legs and shares motors between wheels and propellers to achieve seven distinct locomotion modes across land, air, and water.",
+      "description": "TriBot is being submitted to RSS.",
+      "gallery": "tribot",
+      "links": [
+        {
+          "label": "Paper will be released soon",
+          "pending": true
+        }
+      ],
+      "detailUrl": "projects/tribot.html"
+    },
+    {
       "name": "Functional Safety Project",
       "date": "Sep 2026 – Present",
-      "description": "Exploring functional safety for robotics — anticipating failures so machines can safely coexist with humans. Building intuition through iterative safety-focused projects."
+      "description": "Exploring functional safety for robotics — anticipating failures so machines can safely coexist with humans. Building intuition through iterative safety-focused projects.",
+      "detailUrl": "projects/functional-safety-project.html"
     },
     {
       "name": " Custom Robot & AUV Design",
       "date": "2026",
-      "description": "Designing a practical and scalable multimodal robot from scratch. Creating the full stack: designing in Fusion, refining through Ansys, planned circuitry and parts, and STM32 embedded programming."
+      "description": "Designing a practical and scalable multimodal robot from scratch. Creating the full stack: designing in Fusion, refining through Ansys, planned circuitry and parts, and STM32 embedded programming.",
+      "detailUrl": "projects/custom-robot-auv-design.html"
     },
     {
       "name": "Synopsys Science Fair — GPT-Controlled RL Pipeline",
       "date": "Dec 2025 – Apr 2026",
-      "description": "AI-powered software engineering pipeline using GPT to decompose projects into structured tasks via prompt engineering and multi-stage validation. Placed 3rd in category at SCVSEFA."
+      "description": "AI-powered software engineering pipeline using GPT to decompose projects into structured tasks via prompt engineering and multi-stage validation. Placed 3rd in category at SCVSEFA.",
+      "detailUrl": "projects/synopsys-science-fair-gpt-controlled-rl-pipeline.html"
     },
     {
       "name": "Self-Hosted GPU Cluster",
       "date": "Aug 2025 – Dec 2025",
-      "description": "Scalable AI inference platform orchestrating on-demand GPUs via Vast.ai. Built with Google Cloud Run, Redis, and vLLM for low-latency model serving with automatic routing and caching."
+      "description": "Scalable AI inference platform orchestrating on-demand GPUs via Vast.ai. Built with Google Cloud Run, Redis, and vLLM for low-latency model serving with automatic routing and caching.",
+      "detailUrl": "projects/self-hosted-gpu-cluster.html"
     },
     {
       "name": "Computer Vision Programs (AUV, Face-ID)",
       "date": "2025",
-      "description": "Applied and fine-tuned YOLO models for object detection across robotics and identification use cases."
+      "description": "Applied and fine-tuned YOLO models for object detection across robotics and identification use cases.",
+      "detailUrl": "projects/computer-vision-programs-auv-face-id.html"
     },
     {
       "name": "PCB Design & Embedded Systems (KiCad)",
       "date": "2025",
-      "description": "Self-taught PCB design and embedded systems engineering. Designed custom STM32-based development boards from schematic capture through layout for robotics and CubeSat avionics."
+      "description": "Self-taught PCB design and embedded systems engineering. Designed custom STM32-based development boards from schematic capture through layout for robotics and CubeSat avionics.",
+      "detailUrl": "projects/pcb-design-embedded-systems-kicad.html"
     },
     {
       "name": "Local Image Generation & Finetuning (ComfyUI)",
       "date": "2024",
-      "description": "Built custom node-based workflows for local image and video generation using Stable Diffusion and ComfyUI."
+      "description": "Built custom node-based workflows for local image and video generation using Stable Diffusion and ComfyUI.",
+      "detailUrl": "projects/local-image-generation-finetuning-comfyui.html"
     }
   ],
   "email": "wesleycwong@email.com"

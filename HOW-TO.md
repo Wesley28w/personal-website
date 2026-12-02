@@ -35,11 +35,13 @@ Add an object to the `"experience"` array:
 
 ```json
 {
+  "slug": "cool-corp",
   "title": "Software Engineer",
   "company": "Cool Corp",
   "date": "2024 – Present",
   "description": "What you did there.",
-  "gallery": "cool-corp"
+  "gallery": "cool-corp",
+  "links": [{ "label": "Company website", "href": "https://example.com/" }]
 }
 ```
 
@@ -51,15 +53,20 @@ Add an object to the `"projects"` array:
 
 ```json
 {
+  "slug": "my-app",
   "name": "My App",
   "url": "https://github.com/you/my-app",
   "date": "2024",
   "description": "What it does.",
-  "gallery": "my-app"
+  "gallery": "my-app",
+  "links": [{ "label": "Paper will be released soon", "pending": true }]
 }
 ```
 
-`"url"` and `"gallery"` are both optional.
+`"url"`, `"gallery"`, and `"links"` are optional. Add a description, a working link, or at least one
+gallery asset to give an entry its own page. An entry with only a title, date, or short preview remains
+unlinked. Use `"tagline"` or `"summary"` for a short preview and `"details"` for an optional longer write-up.
+Use a `"slug"` to keep the page URL stable if you rename an entry.
 
 
 ## Profile photo and CV
@@ -79,12 +86,14 @@ content/
    ```
    content/gallery/my-app/
    ```
-2. Drop images into it (`.jpg`, `.png`, `.gif`, `.webp`, `.svg`, `.avif`).
+2. Drop in images or videos. The build includes `.jpg`, `.png`, `.gif`, `.webp`, `.svg`, `.avif`,
+   `.mp4`, `.webm`, and `.ogg`.
 3. Run `build.cmd`.
 
-That's it. The gallery page auto-detects every image in the folder. Images display in alphabetical order by filename, so prefix with numbers to control order (`01.png`, `02.png`, etc.).
-
-Make sure the folder name matches the `"gallery"` field in `site.json`.
+The entry page displays media in alphabetical order unless you list items in an optional `media.json`
+in the gallery folder. Its keys are filenames and its values can specify `alt` text and a `caption`.
+A file such as `demo-poster.webp` becomes the preview for `demo.mp4`. Match the folder name to the
+`"gallery"` field in `site.json`.
 
 
 ## Blog posts
@@ -125,18 +134,13 @@ The post automatically appears on your site. Posts are listed newest-first by fi
 1. Double-click **`build.cmd`** (or run `python build.py` in terminal).
 2. Refresh your browser.
 
-The build generates three files in `js/` — don't edit those by hand.
+The build generates three files in `js/` and the entry pages under `experience/` and `projects/`.
 
 
 ## Deploying
 
-The site is static files. Upload the whole folder to any host:
-
-- **GitHub Pages**: push to a repo, enable Pages in settings
-- **Netlify / Vercel**: drag and drop the folder
-- **Any web server**: just copy the files
-
-Make sure to include the `content/` folder since it holds your images, resume, and post content.
+GitHub Pages publishes the `master` branch at [wesleycwong.com](https://wesleycwong.com/).
+Run the build and commit the generated files and `content/` changes before pushing.
 
 
 ## File structure

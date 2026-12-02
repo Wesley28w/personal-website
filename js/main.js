@@ -40,36 +40,47 @@
     highlightsEl.style.display = "none";
   }
 
-  var expHTML = "";
-  (site.experience || []).forEach(function (exp) {
-    expHTML += '<li class="entry"><div class="entry-header">';
-    expHTML += "<h3>" + exp.title + " &mdash; " + exp.company + "</h3>";
-    expHTML += '<span class="entry-date">' + exp.date + "</span>";
-    expHTML += "</div>";
-    expHTML += "<p>" + exp.description + "</p>";
-    if (exp.gallery && GALLERY_DATA[exp.gallery]) {
-      expHTML += '<a href="gallery.html?project=' + exp.gallery + '" class="gallery-link">View gallery &rarr;</a>';
-    }
-    expHTML += "</li>";
-  });
-  document.getElementById("experience-list").innerHTML = expHTML;
+  function renderEntries(items, listId) {
+    var list = document.getElementById(listId);
+    (items || []).forEach(function (item) {
+      var entry = document.createElement("li");
+      entry.className = "entry";
+      var header = document.createElement("div");
+      header.className = "entry-header";
+      var heading = document.createElement("h3");
+      var title = [item.name || item.title, item.company].filter(Boolean).join(" — ").trim();
 
-  var projHTML = "";
-  (site.projects || []).forEach(function (proj) {
-    var nameHTML = proj.url
-      ? '<a href="' + proj.url + '" target="_blank" rel="noopener">' + proj.name + "</a>"
-      : proj.name;
-    projHTML += '<li class="entry"><div class="entry-header">';
-    projHTML += "<h3>" + nameHTML + "</h3>";
-    projHTML += '<span class="entry-date">' + proj.date + "</span>";
-    projHTML += "</div>";
-    projHTML += "<p>" + proj.description + "</p>";
-    if (proj.gallery && GALLERY_DATA[proj.gallery]) {
-      projHTML += '<a href="gallery.html?project=' + proj.gallery + '" class="gallery-link">View gallery &rarr;</a>';
-    }
-    projHTML += "</li>";
-  });
-  document.getElementById("projects-list").innerHTML = projHTML;
+      if (item.detailUrl) {
+        var link = document.createElement("a");
+        link.className = "entry-link";
+        link.href = item.detailUrl;
+        link.textContent = title;
+        heading.appendChild(link);
+      } else {
+        heading.textContent = title;
+      }
+      header.appendChild(heading);
+
+      if (item.date) {
+        var date = document.createElement("span");
+        date.className = "entry-date";
+        date.textContent = item.date;
+        header.appendChild(date);
+      }
+      entry.appendChild(header);
+
+      var preview = item.tagline || item.summary || item.description;
+      if (preview) {
+        var description = document.createElement("p");
+        description.textContent = preview;
+        entry.appendChild(description);
+      }
+      list.appendChild(entry);
+    });
+  }
+
+  renderEntries(site.experience, "experience-list");
+  renderEntries(site.projects, "projects-list");
 
 
   if (site.email) {

@@ -1,0 +1,58 @@
+{
+  "cad-angled.webp": {
+    "alt": "TriBot CAD model with the arms angled down and propellers facing outward",
+    "caption": "TriBot CAD model"
+  },
+  "prototype.webp": {
+    "alt": "Assembled TriBot prototype with four ringed propellers and an open center housing",
+    "caption": "Assembled prototype"
+  },
+  "cad-rotors-up.webp": {
+    "alt": "TriBot CAD model with all four propellers facing up",
+    "caption": "CAD model with upright rotors"
+  },
+  "cad-side-view.webp": {
+    "alt": "Side view of TriBot’s CAD model with the joints and rotor rings tilted",
+    "caption": "CAD side view"
+  },
+  "body-diagram.webp": {
+    "alt": "Labeled diagram of TriBot’s body, joints, wheel, propeller, and clutch",
+    "caption": "Mechanical layout"
+  },
+  "electronics.webp": {
+    "alt": "Wiring diagram for TriBot’s battery, flight controller, motors, and servo controller",
+    "caption": "Electronics layout"
+  },
+  "prototype-workbench.webp": {
+    "alt": "TriBot on a workbench with its flight controller and wiring exposed",
+    "caption": "Prototype electronics on the workbench"
+  },
+  "ground-articulation.mp4": {
+    "alt": "Simulation showing TriBot articulating its arms against a ground plane",
+    "caption": "Ground articulation simulation"
+  },
+  "water-reconfiguration.mp4": {
+    "alt": "Simulation showing TriBot changing arm positions in a water scene",
+    "caption": "Water reconfiguration simulation"
+  },
+  "wheeled-configuration.mp4": {
+    "alt": "Simulation showing TriBot in a low-profile configuration with its wheels on the ground",
+    "caption": "Wheeled configuration simulation"
+  },
+  "flight-thrust.mp4": {
+    "alt": "Simulation of TriBot in flight with arrows showing propeller thrust",
+    "caption": "Flight thrust simulation"
+  },
+  "water-articulation.mp4": {
+    "alt": "Simulation showing TriBot adjusting its articulated stance in a water scene",
+    "caption": "Water articulation simulation"
+  },
+  "two-propeller-thrust.mp4": {
+    "alt": "Simulation showing TriBot with two wheels on the ground and thrust arrows from two raised propellers",
+    "caption": "Two-propeller thrust simulation"
+  },
+  "water-thrust.mp4": {
+    "alt": "Simulation showing TriBot in a water scene with arrows indicating thrust direction",
+    "caption": "Water thrust simulation"
+  }
+}
