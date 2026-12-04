@@ -47,8 +47,8 @@ body {
 }
 
 .intro-photo {
-  width: 80px;
-  height: 80px;
+  width: 144px;
+  height: 144px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-border);
@@ -483,8 +483,8 @@ a.detail-button:focus-visible {
   }
 
   .intro-photo {
-    width: 60px;
-    height: 60px;
+    width: 96px;
+    height: 96px;
   }
 
   .intro-row {
