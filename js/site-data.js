@@ -131,5 +131,5 @@ var SITE_DATA = {
       "detailUrl": "projects/local-image-generation-finetuning-comfyui.html"
     }
   ],
-  "email": "wesleycwong@email.com"
+  "email": "wesleycwong@gmail.com"
 };
